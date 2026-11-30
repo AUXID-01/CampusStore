@@ -1,7 +1,25 @@
-import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useState } from 'react';
+import {
+  Alert,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { CategoryCard } from '@/components/CategoryCard';
+import { categories, Category } from '@/data/categories';
+
 export default function HomeScreen() {
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const handleCategoryPress = (category: Category) => {
+    Alert.alert(category.name, 'Products in this category will be available soon.');
+  };
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.container}>
@@ -15,11 +33,29 @@ export default function HomeScreen() {
           </View>
         </View>
 
-        <TextInput
-          style={styles.searchInput}
-          placeholder="Search notebooks, snacks, bottles..."
-          placeholderTextColor="#64748B"
-        />
+        <View style={styles.searchRow}>
+          <TextInput
+            style={styles.searchInput}
+            placeholder="Search notebooks, snacks, bottles..."
+            placeholderTextColor="#64748B"
+            value={searchQuery}
+            onChangeText={setSearchQuery}
+          />
+          {searchQuery !== '' && (
+            <Pressable
+              style={({ pressed }) => [styles.clearButton, pressed && styles.clearButtonPressed]}
+              onPress={() => setSearchQuery('')}
+              accessibilityRole="button"
+              accessibilityLabel="Clear search"
+            >
+              <Text style={styles.clearButtonText}>Clear</Text>
+            </Pressable>
+          )}
+        </View>
+
+        {searchQuery.trim() !== '' && (
+          <Text style={styles.searchingText}>Searching for: {searchQuery.trim()}</Text>
+        )}
 
         <ScrollView
           style={styles.scrollView}
@@ -31,32 +67,14 @@ export default function HomeScreen() {
             Find spiral notebooks, drafting kits, insulated flasks, and quick study snacks stocked right inside North Block so you never walk into a lecture unprepared.
           </Text>
 
-          <View style={styles.infoBlock}>
-            <Text style={styles.infoHeading}>North Block Pickup Counter</Text>
-            <Text style={styles.infoBody}>
-              Open Monday through Saturday from 8:00 AM to 9:00 PM beside the Central Library breezeway. Morning shelf restocks finish before the first 8:30 AM lab session.
-            </Text>
-          </View>
-
-          <View style={styles.infoBlock}>
-            <Text style={styles.infoHeading}>Built for Campus Days</Text>
-            <Text style={styles.infoBody}>
-              Everything on the shelf is curated for student schedules, from graph paper pads and scientific calculators to umbrella sleeves and late-night dorm coffee cans.
-            </Text>
-          </View>
-
-          <View style={styles.infoBlock}>
-            <Text style={styles.infoHeading}>Midterm & Finals Hours</Text>
-            <Text style={styles.infoBody}>
-              During exam weeks, the counter stays open until 11:30 PM so evening study groups can grab spare pens, index cards, and hydration bottles anytime.
-            </Text>
-          </View>
-
-          <View style={styles.infoBlock}>
-            <Text style={styles.infoHeading}>Student-Friendly Pricing</Text>
-            <Text style={styles.infoBody}>
-              Every item carries transparent campus pricing with zero hidden delivery markups. Browse upcoming category shelves here as new sections roll out.
-            </Text>
+          <View style={styles.categoryGrid}>
+            {categories.map((category) => (
+              <CategoryCard
+                key={category.id}
+                category={category}
+                onPress={handleCategoryPress}
+              />
+            ))}
           </View>
         </ScrollView>
       </View>
@@ -109,7 +127,14 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: '#92400E',
   },
+  searchRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginBottom: 12,
+  },
   searchInput: {
+    flex: 1,
     backgroundColor: '#FFFFFF',
     borderColor: '#D8D5CC',
     borderWidth: 1,
@@ -118,7 +143,26 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     fontSize: 15,
     color: '#141E30',
-    marginBottom: 18,
+  },
+  clearButton: {
+    backgroundColor: '#1B2A4A',
+    borderRadius: 10,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+  },
+  clearButtonPressed: {
+    opacity: 0.75,
+  },
+  clearButtonText: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: '#FFFFFF',
+  },
+  searchingText: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: '#0F766E',
+    marginBottom: 12,
   },
   scrollView: {
     flex: 1,
@@ -136,23 +180,12 @@ const styles = StyleSheet.create({
     fontSize: 15,
     lineHeight: 22,
     color: '#334155',
-    marginBottom: 20,
+    marginBottom: 16,
   },
-  infoBlock: {
-    borderTopColor: '#E2DFD7',
-    borderTopWidth: 1,
-    paddingTop: 16,
-    marginBottom: 18,
-  },
-  infoHeading: {
-    fontSize: 16,
-    fontWeight: '700',
-    color: '#1B2A4A',
-    marginBottom: 6,
-  },
-  infoBody: {
-    fontSize: 14,
-    lineHeight: 21,
-    color: '#475569',
+  categoryGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    marginBottom: 12,
   },
 });
