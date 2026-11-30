@@ -1,36 +1,63 @@
 # CampusStore
 
-CampusStore is a mobile campus-essentials browsing app built with Expo, Expo Router, and TypeScript for students at North Block Campus. It provides a clean, mobile-first layout for browsing everyday study supplies, lab gear, bottles, and quick snacks between classes.
+CampusStore is a mobile campus-essentials browsing app built with Expo, Expo Router, and TypeScript for students at North Block Campus. Students can search by keyword, browse campus categories in a 2-column grid, navigate to category shelves, and inspect products formatted in a responsive 2-column `FlatList` catalog.
 
-## Assignment 1 changes
+## Navigation Flow
 
-- Wrapped screens in `SafeAreaView` for safe mobile viewport spacing.
-- Built a horizontal header using `flexDirection: 'row'` displaying `CampusStore`, tagline, and `North Block Campus`.
-- Added an uncontrolled `TextInput` search area below the header.
-- Added a scrollable `ScrollView` containing the `Shop by Category` section title and introductory paragraph.
-- Centralized screen styling using `StyleSheet.create` with a high-contrast campus color palette.
-- Set up the Expo Router `(tabs)` navigation with `Home` and `Explore` tabs.
+- **Root Stack (`src/app/_layout.tsx`):** Hosts the `(tabs)` group with `headerShown: false` and the dynamic `category/[id]` screen with a native Stack header and Back button.
+- **Home Tab (`src/app/(tabs)/index.tsx`):** Displays the `CampusStore` header, controlled search input with `Clear` button and live search preview, and a 2-column `CategoryCard` grid. Tapping any category pushes `/category/[id]` onto the root `Stack` (hiding the bottom tab bar).
+- **Category Screen (`src/app/category/[id].tsx`):** Reads `id` with `useLocalSearchParams`, sets the header title dynamically, handles unknown IDs with an early-return `"Category not found"` view, and renders matching products in a 2-column `FlatList` with `ListHeaderComponent` and `ListEmptyComponent`. Tapping Back returns to the Home tab.
+- **Explore Tab (`src/app/(tabs)/explore.tsx`):** Displays the `Explore CampusStore` overview screen inside the tab navigator.
 
-## Assignment 2 changes
+## Folder Tree (`src/`)
 
-- Added `searchQuery` state (`useState`) to `src/app/(tabs)/index.tsx` to make the search `TextInput` controlled, with a conditional `Clear` `Pressable` and a `"Searching for: <query>"` status line when trimmed text is non-empty.
-- Created `src/data/categories.ts` exporting the `Category` type and 6 campus categories (`Stationery`, `Snacks`, `Study Gear`, `Bottles`, `Room Essentials`, `Lab Supplies`) with verified HTTPS Pexels image URLs.
-- Created the reusable `src/components/CategoryCard.tsx` component with typed props, `accessibilityRole="button"`, `accessibilityLabel`, remote `Image` with a centered first-letter fallback background, and category title.
-- Rendered `categories.map(...)` inside a 2-column wrapping Flexbox grid directly below the `Shop by Category` intro on the Home screen and wired `onPress` to show `Alert.alert(category.name, ...)`.
+```text
+src/
+├── app/
+│   ├── (tabs)/
+│   │   ├── _layout.tsx
+│   │   ├── explore.tsx
+│   │   └── index.tsx
+│   ├── category/
+│   │   └── [id].tsx
+│   └── _layout.tsx
+├── components/
+│   ├── CategoryCard.tsx
+│   └── ProductCard.tsx
+└── data/
+    ├── categories.ts
+    └── products.ts
+```
 
-## Assignment 3 changes
+## TypeScript Models
 
-- Updated `src/app/_layout.tsx` to use a root Expo Router `Stack` with `(tabs)` (`headerShown: false`) and `category/[id]`.
-- Created the dynamic route `src/app/category/[id].tsx` wrapped in `SafeAreaView`, reading `id` with `useLocalSearchParams<{ id: string }>()`, looking up the matching category via `categories.find(...)`, and setting the Stack header title with `<Stack.Screen options={{ title: category?.name ?? 'Category' }} />`.
-- Added a valid category card view (`Products for <category> are coming next`) and an invalid-ID fallback (`Category not found`) so unknown routes like `/category/999` do not crash.
-- Updated `src/app/(tabs)/index.tsx` to use `useRouter()` and navigate with `router.push({ pathname: '/category/[id]', params: { id: category.id } })` instead of showing an `Alert`.
-- Navigation flow: `Home` tab (`(tabs)/index`) -> tap a `CategoryCard` -> pushes `category/[id]` onto the root `Stack` (tab bar hidden) -> Back button returns to `Home` (`(tabs)`).
+```ts
+export type Category = {
+  id: string;
+  name: string;
+  image: string;
+};
 
-## Assignment 4 changes
+export type Product = {
+  id: string;
+  categoryId: string;
+  name: string;
+  price: number;
+  quantity: string;
+  image: string;
+};
+```
 
-- Created `src/data/products.ts` exporting the `Product` type and 12 campus products (`2` per category across all 6 categories), including a long product name to exercise the 2-line limit and verified HTTPS Pexels image URLs.
-- Created the reusable `src/components/ProductCard.tsx` component displaying the product `Image` (with centered first-letter fallback), `name` (`numberOfLines={2}`), `quantity`, `₹{price}`, and an accessible `ADD` `Pressable`.
-- Updated `src/app/category/[id].tsx` to filter `products` by `categoryId`, display the category name and product count, render `ProductCard` items in a `ScrollView` with `categoryProducts.map`, and trigger `Alert.alert(product.name, 'Cart is coming soon')` on `ADD` while preserving the `"Category not found"` view for unknown IDs.
+## Test Scenarios
+
+| Scenario | Steps | Expected Result |
+| --- | --- | --- |
+| Valid categories | Tap `Stationery`, `Snacks`, `Study Gear`, `Bottles`, or `Room Essentials` on Home | Navigates to `/category/[id]`, sets header title to the category name, shows product count (`4 products` or `2 products`), and renders matching `ProductCard` items in a 2-column `FlatList` |
+| Empty category | Tap `Lab Essentials` (`id: '6'`) on Home | Navigates to `/category/6`, sets header title to `Lab Essentials`, shows `0 products`, and renders `ListEmptyComponent` (`Nothing on this shelf right now`) |
+| Invalid category ID | Open `/category/999` | Early-return `"Category not found"` view renders with `Unknown Route` badge and helpful message without crashing |
+| ADD alert | Tap `ADD` on any `ProductCard` | Opens `Alert.alert(product.name, 'Cart is coming soon')` with no cart counter or state changes |
+| Search preview & Clear | Type `"  snacks  "` into the Home search input, then tap `Clear` | `Clear` button appears only while non-empty; `"Searching for: snacks"` appears for trimmed non-empty input; tapping `Clear` resets input to `""` and hides both |
+| Back navigation | Press the Stack header Back button from any `/category/[id]` screen | Returns to the Home tab with the bottom tab bar (`Home` and `Explore`) visible again |
 
 ## Screenshots
 
@@ -50,9 +77,14 @@ CampusStore is a mobile campus-essentials browsing app built with Expo, Expo Rou
 
 ![Assignment 4 Product ADD alert](docs/screenshots/screenshot-8.png)
 
+![Assignment 5 FlatList 2-column catalog](docs/screenshots/screenshot-9.png)
+
+![Assignment 5 Empty category and polish](docs/screenshots/screenshot-10.png)
+
 ## Demo
 
 - [Watch the Assignment 1 demo video](docs/demo/demo.mp4)
 - [Watch the Assignment 2 demo video](docs/demo/assignment-2.mp4)
 - [Watch the Assignment 3 demo video](docs/demo/assignment-3.mp4)
 - [Watch the Assignment 4 demo video](docs/demo/assignment-4.mp4)
+- [Watch the Assignment 5 demo video](docs/demo/assignment-5.mp4)

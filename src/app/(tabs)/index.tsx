@@ -26,7 +26,9 @@ export default function HomeScreen() {
       <View style={styles.container}>
         <View style={styles.headerRow}>
           <View style={styles.brandBlock}>
-            <Text style={styles.brandTitle}>CampusStore</Text>
+            <Text style={styles.brandTitle} numberOfLines={1}>
+              CampusStore
+            </Text>
             <Text style={styles.tagline}>Ready for your next class</Text>
           </View>
           <View style={styles.locationBadge}>
@@ -101,10 +103,10 @@ const styles = StyleSheet.create({
   },
   brandBlock: {
     flex: 1,
-    paddingRight: 12,
+    paddingRight: 10,
   },
   brandTitle: {
-    fontSize: 26,
+    fontSize: 22,
     fontWeight: '800',
     color: '#1B2A4A',
     letterSpacing: -0.4,
@@ -116,6 +118,7 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   locationBadge: {
+    flexShrink: 0,
     backgroundColor: '#FEF3C7',
     borderColor: '#F59E0B',
     borderWidth: 1,

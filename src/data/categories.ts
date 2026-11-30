@@ -37,7 +37,7 @@ export const categories: Category[] = [
   },
   {
     id: '6',
-    name: 'Lab Supplies',
+    name: 'Lab Essentials',
     image:
       'https://images.pexels.com/photos/1366942/pexels-photo-1366942.jpeg?auto=compress&cs=tinysrgb&w=400',
   },

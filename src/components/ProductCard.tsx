@@ -20,10 +20,14 @@ export function ProductCard({ product, onAdd }: ProductCardProps) {
       </View>
 
       <View style={styles.details}>
-        <Text style={styles.name} numberOfLines={2}>
-          {product.name}
-        </Text>
-        <Text style={styles.quantity}>{product.quantity}</Text>
+        <View>
+          <Text style={styles.name} numberOfLines={2}>
+            {product.name}
+          </Text>
+          <Text style={styles.quantity} numberOfLines={1}>
+            {product.quantity}
+          </Text>
+        </View>
 
         <View style={styles.footerRow}>
           <Text style={styles.price}>₹{product.price}</Text>
@@ -43,27 +47,22 @@ export function ProductCard({ product, onAdd }: ProductCardProps) {
 
 const styles = StyleSheet.create({
   card: {
-    flexDirection: 'row',
+    width: '48%',
     backgroundColor: '#FFFFFF',
     borderColor: '#D8D5CC',
     borderWidth: 1,
-    borderRadius: 14,
-    padding: 12,
-    marginBottom: 12,
-    alignItems: 'center',
+    borderRadius: 12,
+    overflow: 'hidden',
   },
   imageContainer: {
-    width: 88,
-    height: 88,
-    borderRadius: 10,
+    width: '100%',
+    height: 112,
     backgroundColor: '#EAE8E1',
-    overflow: 'hidden',
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: 12,
   },
   fallbackLetter: {
-    fontSize: 28,
+    fontSize: 32,
     fontWeight: '800',
     color: '#64748B',
   },
@@ -78,17 +77,18 @@ const styles = StyleSheet.create({
   },
   details: {
     flex: 1,
+    padding: 10,
     justifyContent: 'space-between',
   },
   name: {
-    fontSize: 15,
+    fontSize: 14,
     fontWeight: '700',
     color: '#141E30',
-    lineHeight: 20,
+    lineHeight: 19,
     marginBottom: 4,
   },
   quantity: {
-    fontSize: 13,
+    fontSize: 12,
     fontWeight: '500',
     color: '#475569',
     marginBottom: 10,
@@ -99,21 +99,21 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   price: {
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: '800',
     color: '#1B2A4A',
   },
   addButton: {
     backgroundColor: '#1B2A4A',
     borderRadius: 8,
-    paddingHorizontal: 14,
-    paddingVertical: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 7,
   },
   addButtonPressed: {
     opacity: 0.75,
   },
   addButtonText: {
-    fontSize: 13,
+    fontSize: 12,
     fontWeight: '700',
     color: '#FFFFFF',
   },
