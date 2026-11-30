@@ -1,6 +1,6 @@
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import {
-  Alert,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -14,10 +14,11 @@ import { CategoryCard } from '@/components/CategoryCard';
 import { categories, Category } from '@/data/categories';
 
 export default function HomeScreen() {
+  const router = useRouter();
   const [searchQuery, setSearchQuery] = useState('');
 
   const handleCategoryPress = (category: Category) => {
-    Alert.alert(category.name, 'Products in this category will be available soon.');
+    router.push({ pathname: '/category/[id]', params: { id: category.id } });
   };
 
   return (
