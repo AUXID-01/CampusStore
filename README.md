@@ -26,6 +26,12 @@ CampusStore is a mobile campus-essentials browsing app built with Expo, Expo Rou
 - Updated `src/app/(tabs)/index.tsx` to use `useRouter()` and navigate with `router.push({ pathname: '/category/[id]', params: { id: category.id } })` instead of showing an `Alert`.
 - Navigation flow: `Home` tab (`(tabs)/index`) -> tap a `CategoryCard` -> pushes `category/[id]` onto the root `Stack` (tab bar hidden) -> Back button returns to `Home` (`(tabs)`).
 
+## Assignment 4 changes
+
+- Created `src/data/products.ts` exporting the `Product` type and 12 campus products (`2` per category across all 6 categories), including a long product name to exercise the 2-line limit and verified HTTPS Pexels image URLs.
+- Created the reusable `src/components/ProductCard.tsx` component displaying the product `Image` (with centered first-letter fallback), `name` (`numberOfLines={2}`), `quantity`, `₹{price}`, and an accessible `ADD` `Pressable`.
+- Updated `src/app/category/[id].tsx` to filter `products` by `categoryId`, display the category name and product count, render `ProductCard` items in a `ScrollView` with `categoryProducts.map`, and trigger `Alert.alert(product.name, 'Cart is coming soon')` on `ADD` while preserving the `"Category not found"` view for unknown IDs.
+
 ## Screenshots
 
 ![Assignment 1 Home screen](docs/screenshots/screenshot-1.png)
@@ -40,8 +46,13 @@ CampusStore is a mobile campus-essentials browsing app built with Expo, Expo Rou
 
 ![Assignment 3 Category navigation and fallback](docs/screenshots/screenshot-6.png)
 
+![Assignment 4 Category products list](docs/screenshots/screenshot-7.png)
+
+![Assignment 4 Product ADD alert](docs/screenshots/screenshot-8.png)
+
 ## Demo
 
 - [Watch the Assignment 1 demo video](docs/demo/demo.mp4)
 - [Watch the Assignment 2 demo video](docs/demo/assignment-2.mp4)
 - [Watch the Assignment 3 demo video](docs/demo/assignment-3.mp4)
+- [Watch the Assignment 4 demo video](docs/demo/assignment-4.mp4)
